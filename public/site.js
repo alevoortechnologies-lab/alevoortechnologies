@@ -653,7 +653,11 @@ function renderContact() {
   const ce = document.getElementById('c-email');
   if (ce) ce.onclick = () => window.open(`mailto:${b.email}`, '_blank');
   const ci = document.getElementById('c-insta');
-  if (ci) ci.onclick = () => window.open(`https://instagram.com/${b.instagram.replace('@','')}`, '_blank');
+  const instagramHandle = String(b.instagram || '').trim().replace(/^@/, '').replace(/\/$/, '');
+  const instagramUrl = `https://www.instagram.com/${instagramHandle}/`;
+  if (ci) ci.href = instagramUrl;
+  const footerInstagram = document.getElementById('footer-insta-link');
+  if (footerInstagram) footerInstagram.href = instagramUrl;
 }
 
 // ─── UI FUNCTIONS ─────────────────────────────────────────────────────────
