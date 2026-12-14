@@ -23,6 +23,7 @@ export type Database = {
           name: string
           platform: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -43,17 +44,18 @@ export type Database = {
       }
       site_content: {
         Row: {
-          content: Json
+          content: NonNullable<Json>
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          content?: Json
+          content?: NonNullable<Json>
           id: string
           updated_at?: string
         }
         Update: {
-          content?: Json
+          content?: NonNullable<Json>
           id?: string
           updated_at?: string
         }
