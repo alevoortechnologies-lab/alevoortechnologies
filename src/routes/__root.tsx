@@ -90,8 +90,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:site", content: "@Lovable" },
       { name: "twitter:title", content: "Alevoor Technologies" },
       { name: "twitter:description", content: "Engineering the infrastructure of modern commerce through scalable technology, automation, and intelligent digital solutions." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/yGt9rwRc0KcvpKegwdrz6LtRJ5m2/social-images/social-1781833472546-ChatGPT_Image_Jun_19,_2026,_05_31_14_AM.webp" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/yGt9rwRc0KcvpKegwdrz6LtRJ5m2/social-images/social-1781833472546-ChatGPT_Image_Jun_19,_2026,_05_31_14_AM.webp" },
     ],
     links: [
       {
