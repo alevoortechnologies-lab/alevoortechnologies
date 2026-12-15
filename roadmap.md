@@ -5,3 +5,5 @@
 - [x] Validate the homepage interactions on desktop and mobile, then re-read this roadmap.
 - [x] Add the official Instagram profile link to the public contact and footer areas.
 - [x] Verify the Instagram link on every public page.
+- [x] Add a small amount of subtle motion to the site and honor reduced-motion preferences.
+- [x] Check the subtle motion on desktop, mobile, and with reduced motion enabled.
