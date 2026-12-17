@@ -7,3 +7,4 @@
 - [x] Verify the Instagram link on every public page.
 - [x] Add a small amount of subtle motion to the site and honor reduced-motion preferences.
 - [x] Check the subtle motion on desktop, mobile, and with reduced motion enabled.
+- [x] Verify the updated homepage social preview image and commit the change.
