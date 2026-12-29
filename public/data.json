@@ -126,6 +126,80 @@
       "desc": "Dedicated account managers to handle your digital presence."
     }
   ],
+  "digitalProducts": [
+    {
+      "id": "aris",
+      "name": "ARIS",
+      "fullName": "Automated Recognition and Identity System",
+      "tagline": "Smarter Recognition. Automated Attendance. Complete Workforce Visibility.",
+      "category": "AI-Powered Attendance & Workforce Management System",
+      "heroHeadline": "Transforming Attendance into Intelligence.",
+      "heroDescription": "An AI-powered facial recognition attendance platform that automates employee identification, attendance tracking and workforce management.",
+      "description": "ARIS is an intelligent facial recognition-based attendance management system designed to automate employee attendance, simplify workforce monitoring and improve organisational efficiency. It identifies registered employees, records check-in and check-out times, calculates working hours and provides administrators with a centralised attendance dashboard.",
+      "listingDescription": "AI-powered attendance and workforce management, designed for smarter employee recognition and tracking.",
+      "status": "Upcoming product",
+      "launchNote": "ARIS is an upcoming technology product. Hardware compatibility, integrations and final availability depend on the selected configuration; no dedicated terminal is represented as currently commercially available.",
+      "features": [
+        {"icon": "◎", "title": "AI Face Recognition", "description": "Automatically identifies registered employees using facial recognition technology."},
+        {"icon": "↔", "title": "Automated Check-in & Check-out", "description": "Records employee entry and exit times without requiring manual attendance marking."},
+        {"icon": "◉", "title": "Real-Time Attendance Monitoring", "description": "Lets administrators monitor attendance and current employee presence."},
+        {"icon": "♙", "title": "Employee Management", "description": "Register employees, manage profiles and maintain employee records."},
+        {"icon": "◷", "title": "Working Hour Calculation", "description": "Calculates employee working hours and attendance status using configured thresholds."},
+        {"icon": "▦", "title": "Centralised Dashboard", "description": "Manage employee information and attendance records from one platform."},
+        {"icon": "⌁", "title": "Hardware Integration", "description": "Designed for compatible cameras, dedicated attendance terminals and future Alevoor hardware."},
+        {"icon": "☁", "title": "Cloud-Based Management", "description": "Access attendance information through a secure web-based platform."}
+      ],
+      "benefits": [
+        "Eliminate manual attendance processes.",
+        "Reduce attendance recording errors.",
+        "Improve workforce visibility.",
+        "Save administrative time.",
+        "Centralise employee attendance.",
+        "Scale across multiple locations."
+      ],
+      "steps": [
+        {"title": "Register employees", "description": "Create employee profiles and register authorised facial identities."},
+        {"title": "Recognise faces using AI", "description": "Compatible devices identify registered employees during arrival or departure."},
+        {"title": "Automatically record attendance", "description": "ARIS records check-in and check-out events and calculates working time."},
+        {"title": "Monitor through the dashboard", "description": "Administrators review attendance, employee presence and history centrally."}
+      ],
+      "packages": [
+        {
+          "name": "ARIS Lite",
+          "price": "₹14,999",
+          "description": "An affordable smart attendance solution for small businesses and offices.",
+          "capacity": "Up to 50 employees",
+          "locations": "Single location",
+          "popular": false,
+          "cta": "Get Started",
+          "features": ["AI-powered facial recognition", "Automated check-in and check-out", "Employee management", "Attendance dashboard", "Working-hour calculations", "Basic cloud software"]
+        },
+        {
+          "name": "ARIS Pro",
+          "price": "₹24,999",
+          "description": "An advanced attendance management solution for growing businesses and organisations.",
+          "capacity": "Up to 200 employees",
+          "locations": "Single location; multiple administrators",
+          "popular": true,
+          "cta": "Choose Pro",
+          "features": ["Everything included in ARIS Lite", "Advanced attendance management", "Real-time employee presence monitoring", "Multiple administrator accounts", "Configurable attendance thresholds", "Detailed attendance history", "Priority technical support"]
+        },
+        {
+          "name": "ARIS Enterprise",
+          "price": "Starting at ₹39,999",
+          "description": "A scalable workforce attendance solution for larger organisations and multiple locations.",
+          "capacity": "Higher employee capacity",
+          "locations": "Multiple locations and devices",
+          "popular": false,
+          "cta": "Contact Sales",
+          "features": ["Everything included in ARIS Pro", "Multi-location management", "Multiple device integration", "Centralised attendance management", "Custom attendance configurations", "API integration options", "Dedicated onboarding and support"]
+        }
+      ],
+      "pricingNote": "Prices are indicative starting prices. Hardware specifications, employee limits, integrations and final quotations will be confirmed according to the selected configuration.",
+      "ctaTitle": "Ready to Make Attendance Smarter?",
+      "ctaDescription": "Discover how ARIS can simplify attendance management and transform the way your organisation monitors its workforce."
+    }
+  ],
   "courses": [
     {
       "icon": "🎓",

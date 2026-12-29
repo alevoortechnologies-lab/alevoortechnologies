@@ -258,7 +258,27 @@ function catFor(name){
 function renderServices() {
   const el = document.getElementById('services-grid');
   if (!el || !DATA.services) return;
-  el.innerHTML = DATA.services.map((s,i) => `
+  const aris = (DATA.digitalProducts || []).find(product => product.id === 'aris');
+  const services = DATA.services.slice();
+  if (aris && !services.some(service => service.productId === 'aris')) {
+    const ecommerceIndex = services.findIndex(service => service.name === 'E-commerce Software');
+    const insertAt = ecommerceIndex >= 0 ? ecommerceIndex + 1 : services.length;
+    services.splice(insertAt, 0, {
+      icon: '◎',
+      name: 'ARIS — Workforce Software',
+      desc: aris.listingDescription,
+      productId: 'aris'
+    });
+  }
+  el.innerHTML = services.map((s,i) => s.productId === 'aris' ? `
+    <button type="button" class="service-card service-card-product anim-in" data-cat="Software" aria-haspopup="dialog" aria-label="ARIS, view product details" onclick="openArisDetails()" style="animation-delay:${i*0.07}s">
+      <span class="service-icon">${s.icon}</span>
+      <span class="service-card-product-copy">
+        <span class="service-product-kicker">Flagship digital product</span>
+        <span class="service-name">${aris.name} <span class="service-product-arrow" aria-hidden="true">↗</span></span>
+        <span class="service-desc">${s.desc}</span>
+      </span>
+    </button>` : `
     <div class="service-card anim-in" data-cat="${catFor(s.name)}" style="animation-delay:${i*0.07}s">
       <div class="service-icon">${s.icon}</div>
       <div>
@@ -268,6 +288,96 @@ function renderServices() {
     </div>`).join('');
   applyHomeServiceFilters();
 }
+
+let arisPreviousFocus = null;
+let arisPreviousOverflow = '';
+
+function openArisDetails() {
+  const product = (DATA.digitalProducts || []).find(item => item.id === 'aris');
+  if (!product) return;
+  arisPreviousFocus = document.activeElement;
+  arisPreviousOverflow = document.body.style.overflow;
+  let modal = document.getElementById('aris-details-modal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'aris-details-modal';
+    modal.className = 'aris-modal';
+    document.body.appendChild(modal);
+  }
+  modal.innerHTML = `
+    <div class="aris-dialog" role="dialog" aria-modal="true" aria-labelledby="aris-title" aria-describedby="aris-summary" tabindex="-1">
+      <button class="aris-close" type="button" aria-label="Close ARIS details" onclick="closeArisDetails()">✕</button>
+      <section class="aris-hero">
+        <div class="aris-hero-copy">
+          <div class="aris-status"><span></span>${product.status} · Product preview</div>
+          <div class="aris-eyebrow">${product.category}</div>
+          <h2 id="aris-title">${product.name}</h2>
+          <p class="aris-full-name">${product.fullName}</p>
+          <p class="aris-tagline">${product.tagline}</p>
+          <h3>${product.heroHeadline}</h3>
+          <p id="aris-summary">${product.heroDescription}</p>
+          <a class="aris-primary-cta" href="/contact">Request a demo <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="aris-product-visual" aria-hidden="true">
+          <div class="aris-visual-label">Illustrative product preview</div>
+          <div class="aris-terminal">
+            <div class="aris-terminal-camera"></div>
+            <div class="aris-terminal-screen">
+              <span class="aris-screen-brand">ARIS</span>
+              <div class="aris-face-scan"><span></span><i></i></div>
+              <span class="aris-screen-match">Recognising employee…</span>
+              <div class="aris-terminal-clock">09:02 <small>CHECK-IN</small></div>
+            </div>
+            <div class="aris-terminal-base"></div>
+          </div>
+          <div class="aris-dashboard">
+            <div class="aris-dashboard-top"><span><b>ARIS</b> Workforce</span><span class="aris-live"><i></i> Live</span></div>
+            <div class="aris-dashboard-title">Attendance overview <small>Today · All locations</small></div>
+            <div class="aris-dashboard-stats"><div><small>Present</small><b>128</b></div><div><small>On time</small><b>116</b></div><div><small>Late</small><b>12</b></div></div>
+            <div class="aris-chart"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="aris-dashboard-row"><i>RM</i><span>Ravi Mehta <small>Face matched · Checked in</small></span><b>09:02</b></div>
+            <div class="aris-dashboard-row"><i>AK</i><span>Ananya Kumar <small>Face matched · Checked in</small></span><b>08:54</b></div>
+          </div>
+        </div>
+      </section>
+      <div class="aris-body">
+        <section class="aris-intro"><div><span class="aris-section-label">A smarter way to track attendance</span><h3>Attendance, without the manual work.</h3></div><p>${product.description}</p></section>
+        <section class="aris-section">
+          <div class="aris-section-heading"><span class="aris-section-label">Built for everyday operations</span><h3>Everything your team needs</h3></div>
+          <div class="aris-feature-grid">${product.features.map(feature => `<article class="aris-feature"><span class="aris-feature-icon">${feature.icon}</span><h4>${feature.title}</h4><p>${feature.description}</p></article>`).join('')}</div>
+        </section>
+        <section class="aris-benefits-section"><div class="aris-section-heading"><span class="aris-section-label">Clearer visibility. Less admin.</span><h3>Why choose ARIS?</h3></div><div class="aris-benefits">${product.benefits.map((benefit, index) => `<div><span>${String(index + 1).padStart(2, '0')}</span>${benefit}</div>`).join('')}</div></section>
+        <section class="aris-section"><div class="aris-section-heading"><span class="aris-section-label">Simple from day one</span><h3>How it works</h3></div><div class="aris-steps">${product.steps.map((step, index) => `<article class="aris-step"><span>${index + 1}</span><h4>${step.title}</h4><p>${step.description}</p></article>`).join('')}</div></section>
+        <section class="aris-section aris-packages-section">
+          <div class="aris-section-heading"><span class="aris-section-label">Choose your configuration</span><h3>ARIS packages</h3><p>Indicative one-time starting prices. Final scope depends on your configuration.</p></div>
+          <div class="aris-table-wrap"><table class="aris-packages-table"><thead><tr><th>Package</th><th>Indicative price</th><th>Capacity &amp; setup</th><th>Included features</th><th></th></tr></thead><tbody>${product.packages.map(plan => `<tr class="${plan.popular ? 'aris-plan-popular' : ''}"><th scope="row"><span>${plan.popular ? '<em>Most popular</em>' : ''}${plan.name}</span><small>${plan.description}</small></th><td class="aris-plan-price">${plan.price}<small>one-time · indicative</small></td><td>${plan.capacity}<small>${plan.locations}</small></td><td><ul>${plan.features.map(feature => `<li>${feature}</li>`).join('')}</ul></td><td><a class="aris-plan-cta ${plan.popular ? 'featured' : ''}" href="/contact">${plan.cta}</a></td></tr>`).join('')}</tbody></table></div>
+          <p class="aris-pricing-note">${product.pricingNote}</p>
+        </section>
+        <section class="aris-end-cta"><div><span class="aris-section-label">Let's explore your setup</span><h3>${product.ctaTitle}</h3><p>${product.ctaDescription}</p></div><a class="aris-primary-cta" href="/contact">Book a demo <span aria-hidden="true">↗</span></a></section>
+        <p class="aris-launch-note"><strong>${product.status}:</strong> ${product.launchNote}</p>
+      </div>
+    </div>`;
+  modal.onclick = event => {
+    if (event.target === modal) closeArisDetails();
+  };
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  modal.querySelector('.aris-close')?.focus();
+}
+
+function closeArisDetails() {
+  const modal = document.getElementById('aris-details-modal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  document.body.style.overflow = arisPreviousOverflow;
+  if (arisPreviousFocus instanceof HTMLElement) arisPreviousFocus.focus();
+}
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && document.getElementById('aris-details-modal')?.classList.contains('open')) {
+    closeArisDetails();
+  }
+});
 
 let homeServiceCategory = 'All';
 let homeServicesExpanded = false;
