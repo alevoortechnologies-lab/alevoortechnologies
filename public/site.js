@@ -316,7 +316,10 @@ function openArisDetails() {
           <p class="aris-tagline">${product.tagline}</p>
           <h3>${product.heroHeadline}</h3>
           <p id="aris-summary">${product.heroDescription}</p>
-          <a class="aris-primary-cta" href="/contact">Request a demo <span aria-hidden="true">↗</span></a>
+          <div class="aris-hero-actions">
+            <button class="aris-secondary-cta" type="button" onclick="scrollToArisPackages()">Explore Packages <span aria-hidden="true">↓</span></button>
+            <a class="aris-primary-cta" href="/contact">Request a demo <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
         <div class="aris-product-visual" aria-hidden="true">
           <div class="aris-visual-label">Illustrative product preview</div>
@@ -348,10 +351,9 @@ function openArisDetails() {
         </section>
         <section class="aris-benefits-section"><div class="aris-section-heading"><span class="aris-section-label">Clearer visibility. Less admin.</span><h3>Why choose ARIS?</h3></div><div class="aris-benefits">${product.benefits.map((benefit, index) => `<div><span>${String(index + 1).padStart(2, '0')}</span>${benefit}</div>`).join('')}</div></section>
         <section class="aris-section"><div class="aris-section-heading"><span class="aris-section-label">Simple from day one</span><h3>How it works</h3></div><div class="aris-steps">${product.steps.map((step, index) => `<article class="aris-step"><span>${index + 1}</span><h4>${step.title}</h4><p>${step.description}</p></article>`).join('')}</div></section>
-        <section class="aris-section aris-packages-section">
+        <section id="aris-product-packages" class="aris-section aris-packages-section">
           <div class="aris-section-heading"><span class="aris-section-label">Choose your configuration</span><h3>ARIS packages</h3><p>Indicative one-time starting prices. Final scope depends on your configuration.</p></div>
-          <div class="aris-table-wrap"><table class="aris-packages-table"><thead><tr><th>Package</th><th>Indicative price</th><th>Capacity &amp; setup</th><th>Included features</th><th></th></tr></thead><tbody>${product.packages.map(plan => `<tr class="${plan.popular ? 'aris-plan-popular' : ''}"><th scope="row"><span>${plan.popular ? '<em>Most popular</em>' : ''}${plan.name}</span><small>${plan.description}</small></th><td class="aris-plan-price">${plan.price}<small>one-time · indicative</small></td><td>${plan.capacity}<small>${plan.locations}</small></td><td><ul>${plan.features.map(feature => `<li>${feature}</li>`).join('')}</ul></td><td><a class="aris-plan-cta ${plan.popular ? 'featured' : ''}" href="/contact">${plan.cta}</a></td></tr>`).join('')}</tbody></table></div>
-          <p class="aris-pricing-note">${product.pricingNote}</p>
+          ${renderArisPackagesTable(product)}
         </section>
         <section class="aris-end-cta"><div><span class="aris-section-label">Let's explore your setup</span><h3>${product.ctaTitle}</h3><p>${product.ctaDescription}</p></div><a class="aris-primary-cta" href="/contact">Book a demo <span aria-hidden="true">↗</span></a></section>
         <p class="aris-launch-note"><strong>${product.status}:</strong> ${product.launchNote}</p>
@@ -371,6 +373,15 @@ function closeArisDetails() {
   modal.classList.remove('open');
   document.body.style.overflow = arisPreviousOverflow;
   if (arisPreviousFocus instanceof HTMLElement) arisPreviousFocus.focus();
+}
+
+function scrollToArisPackages() {
+  const packages = document.querySelector('#aris-details-modal .aris-packages-section');
+  if (!packages) return;
+  packages.scrollIntoView({
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    block: 'start'
+  });
 }
 
 document.addEventListener('keydown', event => {
@@ -585,6 +596,12 @@ function renderTestimonials() {
     </div>`).join('');
 }
 
+function renderArisPackagesTable(product) {
+  return `
+    <div class="aris-table-wrap"><table class="aris-packages-table"><thead><tr><th>Package</th><th>Indicative price</th><th>Capacity &amp; setup</th><th>Included features</th><th></th></tr></thead><tbody>${product.packages.map(plan => `<tr class="${plan.popular ? 'aris-plan-popular' : ''}"><th scope="row"><span>${plan.popular ? '<em>Most popular</em>' : ''}${plan.name}</span><small>${plan.description}</small></th><td class="aris-plan-price">${plan.price}<small>one-time · indicative</small></td><td>${plan.capacity}<small>${plan.locations}</small></td><td><ul>${plan.features.map(feature => `<li>${feature}</li>`).join('')}</ul></td><td><a class="aris-plan-cta ${plan.popular ? 'featured' : ''}" href="/contact">${plan.cta}</a></td></tr>`).join('')}</tbody></table></div>
+    <p class="aris-pricing-note">${product.pricingNote}</p>`;
+}
+
 function renderPricing() {
   if (!DATA.pricing) return;
   const P = DATA.pricing;
@@ -646,6 +663,16 @@ function renderPricing() {
       </div>
     </div>` : ''}
   `);
+  const arisProduct = (DATA.digitalProducts || []).find(product => product.id === 'aris');
+  setHTML('panel-aris', arisProduct ? `
+    <div class="aris-pricing-page">
+      <div class="aris-pricing-page-intro">
+        <span class="aris-section-label">Workforce attendance platform</span>
+        <h2>ARIS packages</h2>
+        <p>Compare the three configurations side by side. Prices are indicative one-time starting prices; final scope depends on your setup.</p>
+      </div>
+      ${renderArisPackagesTable(arisProduct)}
+    </div>` : '<p class="aris-pricing-empty">ARIS package details are currently unavailable.</p>');
   // One Time
   setHTML('panel-onetime', `<div class="pricing-grid">${(P.onetime||[]).map(p => `
     <div class="pricing-card ${p.best?'best':''}">

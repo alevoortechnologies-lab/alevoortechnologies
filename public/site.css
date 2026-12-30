@@ -1129,6 +1129,9 @@ body.dark .home-filter-btn.active, body.dark .home-filter-btn:hover { background
 .aris-hero-copy > p:not(.aris-full-name):not(.aris-tagline) { color: #ccdaed; font-size: 13px; line-height: 1.7; max-width: 490px; }
 .aris-primary-cta { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 46px; margin-top: 16px; padding: 0 18px; border-radius: 10px; background: #3974dc; color: #fff; text-decoration: none; font-weight: 700; font-size: 13px; box-shadow: 0 10px 26px rgba(24,87,195,.25); transition: transform .2s ease, background .2s ease; }
 .aris-primary-cta:hover { background: #4b85ed; transform: translateY(-2px); }
+.aris-hero-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.aris-secondary-cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; margin-top: 16px; padding: 0 16px; border: 1px solid rgba(169,197,255,.45); border-radius: 10px; background: rgba(255,255,255,.06); color: #e4edff; font: 700 13px 'DM Sans',sans-serif; cursor: pointer; transition: background .2s ease, transform .2s ease; }
+.aris-secondary-cta:hover { background: rgba(255,255,255,.13); transform: translateY(-2px); }
 .aris-product-visual { min-height: 340px; position: relative; display: flex; align-items: center; justify-content: center; isolation: isolate; }
 .aris-product-visual::before { content: ''; position: absolute; width: 76%; aspect-ratio: 1; border-radius: 50%; background: rgba(57,116,220,.19); filter: blur(45px); z-index: -1; }
 .aris-visual-label { position: absolute; top: 2px; right: 0; color: #9cb8e4; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
@@ -1199,6 +1202,12 @@ body.dark .home-filter-btn.active, body.dark .home-filter-btn:hover { background
 .aris-plan-cta.featured { border-color: #346fc9; background: #346fc9; color: #fff; }
 .aris-pricing-note, .aris-launch-note { color: #718097; font-size: 10px; line-height: 1.65; }
 .aris-pricing-note { margin: 11px 1px 0; }
+.aris-pricing-page { max-width: 1160px; margin: 0 auto; }
+.aris-pricing-page-intro { max-width: 760px; margin: 0 auto 20px; text-align: center; }
+.aris-pricing-page-intro h2 { margin: 7px 0; color: var(--text); font: 800 clamp(22px,3vw,30px)/1.2 'Sora',sans-serif; }
+.aris-pricing-page-intro p { margin: 0; color: var(--gray); font-size: 13px; line-height: 1.65; }
+.aris-pricing-page .aris-table-wrap { box-shadow: 0 12px 36px rgba(15,35,65,.08); }
+.aris-pricing-empty { padding: 24px; text-align: center; color: var(--gray); }
 .aris-end-cta { display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 25px; border-radius: 15px; background: linear-gradient(115deg,#edf4ff,#f4f8ff); }
 .aris-end-cta h3 { font-size: 19px; }.aris-end-cta p { max-width: 600px; margin: 6px 0 0; color: #64758e; font-size: 11px; line-height: 1.6; }
 .aris-end-cta .aris-primary-cta { flex: 0 0 auto; margin: 0; }
@@ -1227,8 +1236,10 @@ body.dark .home-filter-btn.active, body.dark .home-filter-btn:hover { background
   .aris-feature, .aris-step { padding: 12px; }
   .aris-end-cta { align-items: flex-start; flex-direction: column; padding: 18px; }
   .aris-end-cta h3 { font-size: 18px; }
+  .aris-hero-actions { align-items: stretch; flex-direction: column; }
+  .aris-hero-actions > * { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .aris-modal.open { animation: none; }
-  .aris-primary-cta, .service-card-product { transition: none; }
+  .aris-primary-cta, .aris-secondary-cta, .service-card-product { transition: none; }
 }
